@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { AiOutlineClose, AiOutlineMenu } from 'react-icons/ai';
 import { Link } from 'react-scroll';
-import pdf from '../Resume.pdf';
+import pdf from '../Hanzalah Patel Resume.pdf';
 
 const NAV_LINKS = [
   { label: 'About', to: 'about' },
@@ -30,7 +30,17 @@ const NavBar = () => {
         scrolled ? 'border-b border-edge bg-ink/85 backdrop-blur-md' : 'bg-transparent'
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6 sm:px-8">
+      {/* Mobile: menu | logo | resume, with equal side columns so the logo stays centered */}
+      <div className="mx-auto grid h-16 max-w-6xl grid-cols-[1fr_auto_1fr] items-center px-6 sm:px-8 md:flex md:justify-between">
+        <button
+          type="button"
+          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+          onClick={() => setMenuOpen(!menuOpen)}
+          className="-ml-2 justify-self-start p-2 text-body transition-colors hover:text-accent md:hidden"
+        >
+          {menuOpen ? <AiOutlineClose size={26} /> : <AiOutlineMenu size={26} />}
+        </button>
+
         <Link
           to="home"
           smooth
@@ -58,20 +68,14 @@ const NavBar = () => {
           ))}
         </ul>
 
-        <div className="flex items-center gap-3">
-          <a href={pdf} target="_blank" rel="noreferrer" className="btn-primary hidden !px-4 !py-2 text-sm md:inline-flex">
-            Resume
-          </a>
-
-          <button
-            type="button"
-            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-            onClick={() => setMenuOpen(!menuOpen)}
-            className="text-body transition-colors hover:text-accent md:hidden"
-          >
-            {menuOpen ? <AiOutlineClose size={26} /> : <AiOutlineMenu size={26} />}
-          </button>
-        </div>
+        <a
+          href={pdf}
+          target="_blank"
+          rel="noreferrer"
+          className="btn-primary justify-self-end !px-3 !py-1.5 text-sm md:!px-4 md:!py-2"
+        >
+          Resume
+        </a>
       </div>
 
       {/* Mobile menu */}
@@ -80,7 +84,7 @@ const NavBar = () => {
           menuOpen ? 'max-h-96 border-b border-edge bg-ink/95 backdrop-blur-md' : 'max-h-0'
         } overflow-hidden transition-all duration-300`}
       >
-        <ul className="flex flex-col gap-1 px-6 py-4">
+        <ul className="flex flex-col divide-y divide-edge px-6 py-2">
           {NAV_LINKS.map(({ label, to }) => (
             <li key={to}>
               <Link
@@ -89,17 +93,12 @@ const NavBar = () => {
                 offset={-64}
                 duration={500}
                 onClick={closeMenu}
-                className="block cursor-pointer rounded-lg px-3 py-2.5 text-sm font-medium text-muted transition-colors hover:bg-surface hover:text-white"
+                className="block cursor-pointer px-3 py-3.5 text-sm font-medium text-muted transition-colors hover:bg-surface hover:text-white"
               >
                 {label}
               </Link>
             </li>
           ))}
-          <li className="mt-2">
-            <a href={pdf} target="_blank" rel="noreferrer" onClick={closeMenu} className="btn-primary w-full text-sm">
-              Resume
-            </a>
-          </li>
         </ul>
       </div>
     </nav>

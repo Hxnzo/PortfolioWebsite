@@ -5,7 +5,7 @@ import { Link } from 'react-scroll';
 import mePic from '../Pictures/Me2.jpg';
 
 const SOCIALS = [
-  { label: 'Email', href: 'mailto:hanzalah.patel@ontariotechu.net', Icon: AiOutlineMail },
+  { label: 'Email', href: 'mailto:hanzalahhpatel@gmail.com', Icon: AiOutlineMail },
   { label: 'GitHub', href: 'https://github.com/Hxnzo', Icon: AiOutlineGithub },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/hanzalah-patel/', Icon: AiOutlineLinkedin },
 ];
@@ -45,8 +45,8 @@ const Home = () => {
             className="mt-8 flex flex-wrap items-center justify-center gap-4 animate-fade-in motion-reduce:animate-none md:justify-start"
             style={{ animationDelay: '400ms' }}
           >
-            <Link to="projects" smooth offset={-64} duration={500} className="btn-primary cursor-pointer">
-              View Projects
+            <Link to="experience" smooth offset={-64} duration={500} className="btn-primary cursor-pointer">
+              View Work Experience
             </Link>
             <Link to="contact" smooth offset={-64} duration={500} className="btn-ghost cursor-pointer">
               Get in Touch

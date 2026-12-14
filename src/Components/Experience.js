@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
+import { AiOutlineArrowDown } from 'react-icons/ai';
 import Section from './Section';
 import Reveal from './Reveal';
 import cnl from '../Pictures/CNL.png';
 import opg from '../Pictures/OPG.png';
 import otu from '../Pictures/OTU.png';
+import ttc from '../Pictures/TTC.png';
 
 // Ordered chronologically so the roadmap reads left-to-right as a journey.
 const EXPERIENCES = [
@@ -42,9 +44,9 @@ const EXPERIENCES = [
     logo: cnl,
     company: 'Canadian Nuclear Laboratories',
     short: 'CNL',
-    title: 'Computer Science Student',
+    title: 'Computer Science Intern',
     duration: '4-Month Co-op',
-    dates: 'May 2024 - Aug 2024',
+    dates: 'May 2024 - Sep 2024',
     tech: ['Python', 'SQL Server', 'ASP.NET', 'Machine Learning'],
     details: [
       'Collaborated on the development of an internal machine learning model using Python and SQL to predict work package statuses, partnering with a Senior Data Engineer to create a test model that forecasted timelines.',
@@ -52,10 +54,29 @@ const EXPERIENCES = [
       'Created a dynamic webpage for the S&T department using ASP.NET and SQL Server, enabling managers to efficiently track employee assignments and total hours worked by extracting and displaying work package data.',
     ],
   },
+  {
+    key: 'ttc',
+    logo: ttc,
+    company: 'Toronto Transit Commission',
+    short: 'TTC',
+    title: 'Associate IT Analyst (Software Developer)',
+    dates: 'June 2025 - Current',
+    tech: ['React', '.NET Core', 'C#', 'SQL Server', 'Azure AI Foundry', 'Azure Logic Apps', 'IBM Maximo', 'Python', 'Crystal Reports'],
+    details: [
+      'Lead developer rebuilding STARS, TTC’s subway track access system (50-75 Track Access Requests a day with 500+ active users), replacing the legacy Web Forms app with a new React, .NET Core, and SQL Server architecture.',
+      'Built a conflict detection engine that flags requests (TARs) overlapping in location and time before approval.',
+      'Working with VNEXT to set up an AI scheduling agent on Azure AI Foundry and Azure Logic Apps that helps users book conflict-free TARs, aimed at saving planners hours of manual conflict review.',
+      'Maintained a C#/.NET Framework WinForms app managing 100+ RFID tags that control subway car speed and track equipment and fixed the AP4600 SDK read/write issues while supporting the Oracle-to-SQL Server migration and updated the Crystal Reports labels to print on new Zebra printers.',
+      'Customized IBM Maximo (MAS 9) apps in Application Designer, building a Corporate Security key request workflow with new statuses, custom relationships, and conditional security that limits each user group’s access.',
+      'Resolved 100+ Maximo tickets, from user setup to Python automation scripts, conditional expressions, and database configuration updates tracing issues like broken lookup filters and locked records with SQL Server.',
+    ],
+  },
 ];
 
 const Experience = () => {
-  const [selectedKey, setSelectedKey] = useState('cnl');
+  const [selectedKey, setSelectedKey] = useState('ttc');
+  // Stop that carries the "Click me" hint. Never the selected one.
+  const [hintKey, setHintKey] = useState('opg');
   const selectedIndex = EXPERIENCES.findIndex((exp) => exp.key === selectedKey);
   const selected = EXPERIENCES[selectedIndex];
   const progress = (selectedIndex / (EXPERIENCES.length - 1)) * 100;
@@ -63,11 +84,20 @@ const Experience = () => {
   // last, whatever the number of stops.
   const trackInset = `${100 / (EXPERIENCES.length * 2)}%`;
 
+  const selectStop = (key) => {
+    setSelectedKey(key);
+    // Clicking the hinted stop passes the hint on to the next one, wrapping around.
+    if (key === hintKey) {
+      const index = EXPERIENCES.findIndex((exp) => exp.key === key);
+      setHintKey(EXPERIENCES[(index + 1) % EXPERIENCES.length].key);
+    }
+  };
+
   return (
     <Section id="experience" eyebrow="Where I've worked" title="Experience">
       {/* Roadmap: dashed track between the first and last stop, with an accent
           fill that follows the selected stop. */}
-      <div className="relative mb-10">
+      <div className="relative mb-10 mt-24">
         <div className="absolute top-6 sm:top-7" style={{ left: trackInset, right: trackInset }}>
           <div className="border-t-2 border-dashed border-edge" />
           <div
@@ -86,9 +116,22 @@ const Experience = () => {
               <Reveal key={exp.key} delay={index * 130}>
                 <button
                   type="button"
-                  onClick={() => setSelectedKey(exp.key)}
-                  className="group flex w-full flex-col items-center gap-1.5 px-1 focus:outline-none sm:gap-2"
+                  onClick={() => selectStop(exp.key)}
+                  className="group relative flex w-full flex-col items-center gap-1.5 px-1 focus:outline-none sm:gap-2"
                 >
+                  {exp.key === hintKey && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-x-0 bottom-full mb-3 flex animate-fade-in justify-center motion-reduce:animate-none"
+                    >
+                      <span className="flex animate-bounce flex-col items-center gap-1 text-accent motion-reduce:animate-none">
+                        <span className="w-max max-w-[6.75rem] rounded-2xl border border-accent/40 bg-surface px-3 py-1 text-center text-xs font-semibold sm:max-w-none">
+                          Click me for more details
+                        </span>
+                        <AiOutlineArrowDown size={18} />
+                      </span>
+                    </span>
+                  )}
                   <span
                     className={`relative flex h-12 w-12 items-center justify-center rounded-full border-2 bg-white p-1.5 transition-all duration-300 group-focus-visible:ring-2 group-focus-visible:ring-accent group-focus-visible:ring-offset-2 group-focus-visible:ring-offset-ink sm:h-14 sm:w-14 sm:p-2 ${
                       active
@@ -109,7 +152,9 @@ const Experience = () => {
                     <span className="md:hidden">{exp.short}</span>
                     <span className="hidden md:block">{exp.company}</span>
                   </span>
-                  <span className="text-center text-[11px] leading-tight text-muted sm:text-xs">{exp.dates}</span>
+                  {exp.dates && (
+                    <span className="text-center text-[11px] leading-tight text-muted sm:text-xs">{exp.dates}</span>
+                  )}
                 </button>
               </Reveal>
             );
@@ -126,7 +171,7 @@ const Experience = () => {
               <h3 className="font-display text-xl font-semibold text-white sm:text-2xl">{selected.title}</h3>
               <p className="mt-1 font-medium text-accent">{selected.company}</p>
             </div>
-            <span className="tag !text-accent">{selected.duration}</span>
+            {selected.duration && <span className="tag !text-accent">{selected.duration}</span>}
           </div>
 
           <ul className="mt-6 space-y-4">

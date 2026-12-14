@@ -14,12 +14,12 @@ const Contact = () => {
       <Section id="contact" eyebrow="What's next" title="Get In Touch" center>
         <div className="mx-auto max-w-xl">
           <p className="text-base leading-relaxed text-muted sm:text-lg">
-            I'm currently looking for new grad software engineering opportunities. Whether you have a role in
-            mind, a question, or just want to say hi, my inbox is always open.
+            I'm currently looking for software engineering and developer roles. Whether you have a role in mind, a
+            question, or just want to say hi, my inbox is always open.
           </p>
 
-          <div className="mt-8">
-            <a href="mailto:hanzalah.patel@ontariotechu.net" className="btn-primary text-base">
+          <div className="mt-8 flex justify-center">
+            <a href="mailto:hanzalahhpatel@gmail.com" className="btn-primary text-base">
               <AiOutlineMail size={20} />
               Say Hello
             </a>
