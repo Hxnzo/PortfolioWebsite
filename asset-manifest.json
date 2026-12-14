@@ -1,12 +1,12 @@
 {
   "files": {
-    "main.css": "/static/css/main.b462cda8.css",
-    "main.js": "/static/js/main.aa1d4759.js",
+    "main.css": "/static/css/main.048c195d.css",
+    "main.js": "/static/js/main.eba3a0c0.js",
     "static/media/H2Z2.jpg": "/static/media/H2Z2.996f7f3f19d6457a8777.jpg",
     "static/media/CBIR.jpg": "/static/media/CBIR.de8b1b6fdce8ea9a35c0.jpg",
     "static/media/Kotlin.png": "/static/media/Kotlin.0423c015c2eeeab403e7.png",
+    "static/media/Hanzalah Patel Resume.pdf": "/static/media/Hanzalah Patel Resume.1bf4b1f60bd5f65be036.pdf",
     "static/media/React.png": "/static/media/React.8a6fc0a24a800d1e0f4a.png",
-    "static/media/Resume.pdf": "/static/media/Resume.28155a461f24ac5c387b.pdf",
     "static/media/Azure.png": "/static/media/Azure.dad1ca25d0571f9a4ace.png",
     "static/media/Python.png": "/static/media/Python.52d7bb207f9868b90e39.png",
     "static/media/C.png": "/static/media/C.10aae7b4e081a8873732.png",
@@ -16,19 +16,25 @@
     "static/media/Express.png": "/static/media/Express.239ca8ab2e60ae2b0df8.png",
     "static/media/Java.png": "/static/media/Java.0e2f9072ed023a2f8ea2.png",
     "static/media/CNL.png": "/static/media/CNL.3a7929dd1bd745ecc204.png",
+    "static/media/TTC.png": "/static/media/TTC.fdacbbdd4127134c97d1.png",
     "static/media/ASP.png": "/static/media/ASP.4b9633ecb2a9a372ffa4.png",
     "static/media/OTU.png": "/static/media/OTU.f9e57d9b6ea370f4adba.png",
     "static/media/Django.png": "/static/media/Django.a5aaa412df3c52f5f6bf.png",
+    "static/media/CSS3.png": "/static/media/CSS3.84de5dab5fab27f4161c.png",
     "static/media/OPG.png": "/static/media/OPG.0f2ee4895daaea5f343a.png",
     "static/media/HTML.png": "/static/media/HTML.3b73196b39d93015d25f.png",
     "static/media/C++.png": "/static/media/C++.7b6ed777474f840c9d35.png",
+    "static/media/SQLServer.svg": "/static/media/SQLServer.7289c1b39e3427f07b259d9f34bb54de.svg",
     "static/media/Javascript.png": "/static/media/Javascript.266bd9fb2663dcc057b4.png",
+    "static/media/PowerBI.svg": "/static/media/PowerBI.7a4f4c21abc59e7dcad2941ebe478d49.svg",
+    "static/media/NodeJS.svg": "/static/media/NodeJS.3eb147b0e1b7a5455b9bf254bc5884af.svg",
+    "static/media/Electron.svg": "/static/media/Electron.2ae17ce275c925307508e91da0d13649.svg",
     "index.html": "/index.html",
-    "main.b462cda8.css.map": "/static/css/main.b462cda8.css.map",
-    "main.aa1d4759.js.map": "/static/js/main.aa1d4759.js.map"
+    "main.048c195d.css.map": "/static/css/main.048c195d.css.map",
+    "main.eba3a0c0.js.map": "/static/js/main.eba3a0c0.js.map"
   },
   "entrypoints": [
-    "static/css/main.b462cda8.css",
-    "static/js/main.aa1d4759.js"
+    "static/css/main.048c195d.css",
+    "static/js/main.eba3a0c0.js"
   ]
 }
